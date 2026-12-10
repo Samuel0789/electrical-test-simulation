@@ -18347,7 +18347,8 @@ summary {cursor:pointer;min-height:40px}
 </div>
 <script>
 (function(){
-  var EMAIL = "2948740643@qq.com";
+  var ENDPOINT = "54964df5180113fba4573fb1ee2bd01d";
+  var EMAIL = ["2948740643", "qq.com"].join("@");
   var mask = document.getElementById("fbk-mask");
   var status = document.getElementById("fbk-status");
   var sendBtn = document.getElementById("fbk-send");
@@ -18365,7 +18366,7 @@ summary {cursor:pointer;min-height:40px}
     if(!msg){ return; }
     sendBtn.disabled = true; sendBtn.textContent = "提交中…";
     status.className = ""; status.style.display = "none";
-    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    fetch("https://formsubmit.co/ajax/" + ENDPOINT, {
       method: "POST",
       headers: {"Content-Type": "application/json", "Accept": "application/json"},
       body: JSON.stringify({
