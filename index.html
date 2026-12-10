@@ -18298,5 +18298,101 @@ summary {cursor:pointer;min-height:40px}
   showRoute();
 })();
 </script>
+
+<!-- ===== 问题反馈（FormSubmit 转发到站长邮箱） ===== -->
+<style>
+#fbk-btn{position:fixed;right:18px;bottom:18px;z-index:99990;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+#fbk-btn:hover{background:#1d4ed8}
+#fbk-mask{position:fixed;inset:0;z-index:99991;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:14px}
+#fbk-mask.fbk-open{display:flex}
+#fbk-box{background:#fff;color:#111827;border-radius:12px;max-width:440px;width:100%;padding:22px 22px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+#fbk-box h3{margin:0 0 4px;font-size:18px}
+#fbk-box p.fbk-tip{margin:0 0 12px;font-size:12px;color:#6b7280}
+#fbk-box label{display:block;font-size:13px;margin:10px 0 4px;color:#374151}
+#fbk-box select,#fbk-box input,#fbk-box textarea{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit}
+#fbk-box textarea{min-height:110px;resize:vertical}
+#fbk-actions{display:flex;gap:10px;margin-top:16px}
+#fbk-send{flex:1;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px;font-size:14px;cursor:pointer}
+#fbk-send:disabled{background:#93c5fd;cursor:wait}
+#fbk-cancel{background:#f3f4f6;color:#374151;border:1px solid #d1d5db;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer}
+#fbk-status{margin-top:12px;font-size:13px;display:none}
+#fbk-status.fbk-ok{display:block;color:#047857}
+#fbk-status.fbk-err{display:block;color:#b91c1c}
+#fbk-status a{color:#2563eb}
+</style>
+<button id="fbk-btn" type="button">问题反馈</button>
+<div id="fbk-mask" role="dialog" aria-modal="true" aria-labelledby="fbk-title">
+  <div id="fbk-box">
+    <h3 id="fbk-title">问题反馈</h3>
+    <p class="fbk-tip">发现问题或有改进建议？提交后会直接发送到站长邮箱。</p>
+    <form id="fbk-form">
+      <label for="fbk-type">反馈类型</label>
+      <select id="fbk-type" name="type">
+        <option>问题反馈</option>
+        <option>功能建议</option>
+        <option>内容纠错</option>
+        <option>其他</option>
+      </select>
+      <label for="fbk-msg">反馈内容 *</label>
+      <textarea id="fbk-msg" name="message" required placeholder="请描述你遇到的问题或建议，越具体越好（在哪个试验、哪一步）"></textarea>
+      <label for="fbk-contact">你的联系方式（选填，方便回复你）</label>
+      <input id="fbk-contact" name="contact" type="text" placeholder="邮箱 / QQ / 微信">
+      <div id="fbk-actions">
+        <button id="fbk-send" type="submit">提交反馈</button>
+        <button id="fbk-cancel" type="button">取消</button>
+      </div>
+      <div id="fbk-status"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var EMAIL = "2948740643@qq.com";
+  var mask = document.getElementById("fbk-mask");
+  var status = document.getElementById("fbk-status");
+  var sendBtn = document.getElementById("fbk-send");
+  function openDlg(){ mask.classList.add("fbk-open"); }
+  function closeDlg(){ mask.classList.remove("fbk-open"); }
+  document.getElementById("fbk-btn").addEventListener("click", openDlg);
+  document.getElementById("fbk-cancel").addEventListener("click", closeDlg);
+  mask.addEventListener("click", function(e){ if(e.target === mask) closeDlg(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeDlg(); });
+  document.getElementById("fbk-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var type = document.getElementById("fbk-type").value;
+    var msg = document.getElementById("fbk-msg").value.trim();
+    var contact = document.getElementById("fbk-contact").value.trim();
+    if(!msg){ return; }
+    sendBtn.disabled = true; sendBtn.textContent = "提交中…";
+    status.className = ""; status.style.display = "none";
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        _subject: "【电气试验三维仿真】" + type,
+        "反馈类型": type,
+        "反馈内容": msg,
+        "联系方式": contact || "（未留）",
+        _template: "table"
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error("bad status " + r.status);
+      return r.json();
+    }).then(function(){
+      status.className = "fbk-ok";
+      status.textContent = "提交成功，感谢你的反馈！";
+      document.getElementById("fbk-msg").value = "";
+      document.getElementById("fbk-contact").value = "";
+    }).catch(function(){
+      var body = encodeURIComponent("反馈类型：" + type + "\n反馈内容：" + msg + "\n联系方式：" + (contact || "（未留）"));
+      status.className = "fbk-err";
+      status.innerHTML = "在线提交失败，你也可以<a href=\"mailto:" + EMAIL + "?subject=" + encodeURIComponent("【电气试验三维仿真】" + type) + "&body=" + body + "\">点这里用邮件发送反馈</a>。";
+    }).finally(function(){
+      sendBtn.disabled = false; sendBtn.textContent = "提交反馈";
+    });
+  });
+})();
+</script>
+<!-- ===== 问题反馈结束 ===== -->
 </body>
 </html>
