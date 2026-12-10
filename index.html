@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="电气试验三维仿真在线交互教学：发电机定子绕组绝缘电阻、直流耐压及泄漏电流、直流电阻、交流耐压、定子槽电位等试验项目的三维接线、操作流程与判读练习。">
-<meta name="keywords" content="电气试验,三维仿真,定子绕组,绝缘电阻,直流耐压,交流耐压,槽电位试验,发电机试验">
+<meta name="description" content="电气试验三维仿真在线交互教学：发电机定子/转子、变压器直流电阻与绕组变形、电缆交流耐压、真空断路器、避雷器直流试验、电压/电流互感器等 11 类试验的三维接线、操作流程与判读练习，判据以 DL/T 596—2021 预防性试验口径为准。">
+<meta name="keywords" content="电气试验,三维仿真,发电机定子试验,绝缘电阻,直流耐压,交流耐压,槽电位,变压器绕组变形,变压器直流电阻,介质损耗,电缆交流耐压,避雷器直流试验,真空断路器试验,互感器试验,DL/T 596">
 <meta name="baidu-site-verification" content="codeva-WqR7FeCWJt">
 <meta name="sogou_site_verification" content="QDIYdeeo0W">
 <meta name="google-site-verification" content="W9rlnrolMUA24zRWPuf_AR7fp_RkQl457SQPDd_QmYU">
 <meta name="google-site-verification" content="rfmMuOsPPuG6MJwRjcQNybNPa71H5nte8A8kFv8RiJY">
-<meta property="og:title" content="电气试验三维仿真">
-<meta property="og:description" content="电气试验三维仿真在线交互教学：发电机定子绕组绝缘电阻、直流耐压及泄漏电流、直流电阻、交流耐压、定子槽电位等试验项目的三维接线、操作流程与判读练习。">
+<meta property="og:title" content="电气试验三维仿真｜11 类试验三维接线练习">
+<meta property="og:description" content="发电机、变压器、电缆、断路器、避雷器、互感器等 11 类电气试验的三维接线、操作流程与判读练习。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://dianqi-lab.github.io/electrical-test-simulation/">
 <meta property="og:url" content="https://dianqi-lab.github.io/electrical-test-simulation/">
-<title>电气试验三维仿真 · 第 26 版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b4ea2%27%2F%3E%3Cpath%20d%3D%27M36%206%20L16%2038%20h13%20L26%2058%20L48%2025%20H34%20Z%27%20fill%3D%27%23ffd43b%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:image" content="https://dianqi-lab.github.io/electrical-test-simulation/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>电气试验三维仿真｜发电机·变压器·电缆等 11 类试验三维接线练习</title>
 <style>
 :root {
   color-scheme: light;
@@ -416,12 +419,12 @@ summary {cursor:pointer;min-height:40px}
     timing:'DL/T 596—2021 表 26 第 5 项（正文第 88 页）。合分闸时间、同期等按产品技术文件核对。仿真初始数据用于区分单相延迟和整体延迟。',
     pickup:'DL/T 596—2021 表 26 第 7 项（正文第 88 页）。本例为直流并联脱扣器，额定电源的 30% 及以下不应脱扣；合闸应在 85%～110% 正确动作，直流分闸在 65%～110% 可靠动作。单次逐级最低值并不能验证整个区间。',
     cap:'DL/T 596—2021 表 19 第 4 项（正文第 68 页）。CVT 分压器电容量与初值的偏差不超过 ±2%；介损限值按薄膜绝缘或膜纸复合绝缘分别核对。先确认与同一单元、同一测量接法的数据比较。',
-    arresterDc:'DL/T 596—2021 表 51 第 6 项（正文第 125 页）。核对 GB 11032 规定的 U₁ₘₐ 下限，并核对相对初值或产品文件的 ±5% 变化。0.75 倍 U₁ₘₐ 泄漏另按初值差 30% 或 50 μA 的条文注意值复核；同时记录温湿度。',
+    arresterDc:'DL/T 596—2021 表 51 第 6 项（正文第 125 页）。核对 GB/T 11032-2020 规定的 U₁ₘₐ 下限，并核对相对初值或产品文件的 ±5% 变化。0.75 倍 U₁ₘₐ 泄漏另按初值差 30% 或 50 μA 的条文注意值复核；同时记录温湿度。',
     counter:'DL/T 596—2021 表 51 第 7 项（正文第 126 页）。测试 3～5 次，均应动作，并记录试验后计数器示值。'
   });
   const equipmentGuidance=Object.freeze({
     'stator-tests-phase-ground':{
-      statorIr:'DL/T 596—2021 表 1 第 1 项（正文第 10 页）。绝缘电阻值按产品资料或 GB/T 20160 等自行规定。本例按环氧粉云母，吸收比不小于 1.6 或极化指数不小于 2.0；其他材料核对产品文件。',
+      statorIr:'DL/T 596—2021 表 1 第 1 项（正文第 10 页）。绝缘电阻值按产品资料或 GB/T 20160-2006 等自行规定。本例按环氧粉云母，吸收比不小于 1.6 或极化指数不小于 2.0；其他材料核对产品文件。',
       dcr:'DL/T 596—2021 表 1 第 2 项（正文第 11 页）。相间或可比分支间及同温初值比较，按条文以最小值为基准核对 2%；历年相间差别相对变化大于 1% 还应注意。',
       ac:'DL/T 596—2021 表 1 第 4 项。按额定电压、机组状态、检修和更换范围选试验条件；仿真只用设定电压百分比显示。'
     },
@@ -688,7 +691,8 @@ summary {cursor:pointer;min-height:40px}
 </header>
 <main class="site-main page-width">
   <section class="catalog" id="catalog-view" aria-labelledby="catalog-title">
-    <h1 id="catalog-title" tabindex="-1">试验目录</h1>
+    <h1 id="catalog-title" tabindex="-1">电气试验三维仿真</h1>
+<p style="margin:6px 0 0;font-size:15px;line-height:1.6;color:#475467">发电机 · 变压器 · 电缆 · 断路器 · 避雷器 · 互感器等 11 类试验的三维接线、操作流程与判读练习</p>
     <p class="text-small text-muted">结合模拟历史记录、实测数据和试验现象判读。提交后可查看适用条款及分析依据。</p>
     <div class="catalog-list" id="catalog-list"></div>
     <noscript>请启用浏览器的 JavaScript，以打开试验目录和交互仿真。</noscript>
@@ -9318,7 +9322,7 @@ summary {cursor:pointer;min-height:40px}
     <label>试验方式
       <select class="form-select" data-method>
         <option value="impedance">短路阻抗法 · 高压—低压</option>
-        <optgroup label="扫频频响法 · PPT 第 16 页">
+        <optgroup label="扫频频响法">
           <option value="star-neutral" selected>星形 · 中性点引出</option>
           <option value="delta">三角形</option>
           <option value="star-no-neutral">星形 · 中性点未引出</option>
@@ -18410,5 +18414,6 @@ summary {cursor:pointer;min-height:40px}
 })();
 </script>
 <!-- ===== 问题反馈结束 ===== -->
+<footer style="padding:18px 16px 28px;text-align:center;font-size:13px;line-height:1.7;color:#667085">电气试验三维仿真 · 第 26 版<br>本仿真为教学演示，模拟数值不构成试验结论；现场作业以现行规程、产品文件和批准方案为准。</footer>
 </body>
 </html>
