@@ -18303,8 +18303,9 @@ summary {cursor:pointer;min-height:40px}
 
 <!-- ===== 问题反馈（FormSubmit 转发到站长邮箱） ===== -->
 <style>
-#fbk-btn{position:fixed;right:18px;bottom:18px;z-index:99990;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28)}
-#fbk-btn:hover{background:#1d4ed8}
+#fbk-btn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:99990;background:#2563eb;color:#fff;border:none;border-radius:10px 0 0 10px;padding:12px 7px;font-size:13px;line-height:1.5;letter-spacing:2px;writing-mode:vertical-rl;cursor:pointer;opacity:.55;box-shadow:-2px 2px 10px rgba(0,0,0,.25);transition:opacity .25s,padding-right .25s}
+#fbk-btn:hover{opacity:1;background:#1d4ed8;padding-right:11px}
+#fbk-btn.fbk-dim{opacity:.15}
 #fbk-mask{position:fixed;inset:0;z-index:99991;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:14px}
 #fbk-mask.fbk-open{display:flex}
 #fbk-box{background:#fff;color:#111827;border-radius:12px;max-width:440px;width:100%;padding:22px 22px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
@@ -18357,6 +18358,14 @@ summary {cursor:pointer;min-height:40px}
   function openDlg(){ mask.classList.add("fbk-open"); }
   function closeDlg(){ mask.classList.remove("fbk-open"); }
   document.getElementById("fbk-btn").addEventListener("click", openDlg);
+  var fbkBtn = document.getElementById("fbk-btn");
+  var fbkDimTimer = null;
+  document.addEventListener("pointerdown", function(e){
+    if(e.target === fbkBtn || mask.contains(e.target)) return;
+    fbkBtn.classList.add("fbk-dim");
+    if(fbkDimTimer) clearTimeout(fbkDimTimer);
+    fbkDimTimer = setTimeout(function(){ fbkBtn.classList.remove("fbk-dim"); }, 2500);
+  }, true);
   document.getElementById("fbk-cancel").addEventListener("click", closeDlg);
   mask.addEventListener("click", function(e){ if(e.target === mask) closeDlg(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeDlg(); });
